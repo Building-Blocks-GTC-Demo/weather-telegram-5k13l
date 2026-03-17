@@ -1,0 +1,31 @@
+mcp_servers:
+  telegram:
+    headers:
+      x-consumer-api-key: $TELEGRAM_CONSUMER_API_KEY
+    transport: streamable_http
+    url: $TELEGRAM_MCP_URL
+  weather:
+    args:
+    - run
+    - -i
+    - --rm
+    - -e
+    - ENABLED_TOOLS=all
+    - mcp/weather
+    command: docker
+    transport: stdio
+  wikipedia:
+    args:
+    - wikipedia-mcp
+    command: uvx
+    transport: stdio
+model:
+  api_key: $OPENROUTER_API_KEY
+  name: anthropic/claude-sonnet-4.6
+  temperature: 0.5
+  url: https://openrouter.ai/api/v1
+system_prompt: You are a helpful assistant
+tool_prompt_hints:
+  telegram: Before sending a message, use get updates to see what my recent messages
+    are.Then use titles of recent message chats to figure out chat id of the chat
+    we should send a message to. Also, my work group chat ID is $TELEGRAM_WORK_GROUP_CHAT_ID
